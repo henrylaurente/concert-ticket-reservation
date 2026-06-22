@@ -15,7 +15,7 @@ export default function UserDashboard() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [concerts, setConcerts] = useState<Concert[]>([]);
   const [tickets, setTickets] = useState<TicketType[]>([]);
-  
+
   // Profile settings state
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('guest@example.com');
@@ -60,7 +60,7 @@ export default function UserDashboard() {
         <p className="text-sm text-zinc-500 max-w-xs leading-relaxed">
           Please sign in to your customer account to view your reservations and ticket keys.
         </p>
-        <Link 
+        <Link
           href="/auth/login"
           className="h-10 px-6 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white font-semibold text-xs tracking-wider uppercase flex items-center justify-center transition-colors"
         >
@@ -85,7 +85,7 @@ export default function UserDashboard() {
   return (
     <div className="flex-grow min-h-screen bg-zinc-950 py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-        
+
         {/* User Card Header */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 border-b border-zinc-900 pb-8">
           <div className="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
@@ -107,27 +107,24 @@ export default function UserDashboard() {
           <div className="flex bg-zinc-900/40 p-1.5 rounded-xl border border-zinc-900">
             <button
               onClick={() => setActiveTab('tickets')}
-              className={`h-9 px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                activeTab === 'tickets' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-400 hover:text-zinc-200'
-              }`}
+              className={`h-9 px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${activeTab === 'tickets' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-400 hover:text-zinc-200'
+                }`}
             >
               <Ticket className="h-3.5 w-3.5" />
               <span>My Tickets ({upcomingBookings.length})</span>
             </button>
             <button
               onClick={() => setActiveTab('history')}
-              className={`h-9 px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                activeTab === 'history' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-400 hover:text-zinc-200'
-              }`}
+              className={`h-9 px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${activeTab === 'history' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-400 hover:text-zinc-200'
+                }`}
             >
               <History className="h-3.5 w-3.5" />
               <span>History</span>
             </button>
             <button
               onClick={() => setActiveTab('settings')}
-              className={`h-9 px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
-                activeTab === 'settings' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-400 hover:text-zinc-200'
-              }`}
+              className={`h-9 px-4 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${activeTab === 'settings' ? 'bg-zinc-100 text-zinc-950 shadow' : 'text-zinc-400 hover:text-zinc-200'
+                }`}
             >
               <Settings className="h-3.5 w-3.5" />
               <span>Settings</span>
@@ -148,9 +145,9 @@ export default function UserDashboard() {
                     <GlassCard key={b.id} className="bg-zinc-950/40 border-zinc-900 flex flex-col justify-between h-56">
                       <div className="flex gap-4">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img 
-                          src={concert.banner_url} 
-                          alt="" 
+                        <img
+                          src={concert.banner_url}
+                          alt=""
                           className="h-16 w-20 object-cover rounded-xl border border-zinc-800"
                         />
                         <div className="space-y-1 overflow-hidden">
@@ -217,9 +214,9 @@ export default function UserDashboard() {
                       <div key={b.id} className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-5 gap-4">
                         <div className="flex gap-4 items-center">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
-                          <img 
-                            src={concert.banner_url} 
-                            alt="" 
+                          <img
+                            src={concert.banner_url}
+                            alt=""
                             className="h-10 w-12 object-cover rounded-lg border border-zinc-800 hidden sm:block"
                           />
                           <div className="space-y-0.5">
@@ -256,7 +253,7 @@ export default function UserDashboard() {
             <h2 className="text-lg font-bold text-white uppercase tracking-wider">Profile Settings</h2>
             <GlassCard className="bg-zinc-950/40 border-zinc-900">
               <form onSubmit={handleProfileSave} className="space-y-4">
-                
+
                 <div className="space-y-1.5">
                   <label className="text-[10px] uppercase font-bold text-zinc-400">Full Name</label>
                   <input
