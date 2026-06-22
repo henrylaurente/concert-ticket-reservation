@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../../context/auth-context';
-import { getMockBookings, getMockConcerts, getMockTickets, getSeatsForVenue } from '../../lib/mock-data';
-import { Booking, Concert, Ticket as TicketType, Seat } from '../../types';
+import { getMockBookings, getMockConcerts, getMockTickets } from '../../lib/mock-data';
+import { Booking, Concert, Ticket as TicketType } from '../../types';
 import { formatDate, formatCurrency } from '../../lib/utils';
-import { Calendar, MapPin, Ticket, User, Settings, History, Lock, ChevronRight, ExternalLink } from 'lucide-react';
+import { MapPin, Ticket, Settings, History, Lock, ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import GlassCard from '../../components/common/glass-card';
 
@@ -23,20 +23,22 @@ export default function UserDashboard() {
 
   useEffect(() => {
     if (!user) return;
-    setFullName(user.full_name);
+    Promise.resolve().then(() => {
+      setFullName(user.full_name);
 
-    // Load user bookings
-    const allBookings = getMockBookings();
-    const userBookings = allBookings.filter(b => b.user_id === user.id && b.status === 'confirmed');
-    setBookings(userBookings);
+      // Load user bookings
+      const allBookings = getMockBookings();
+      const userBookings = allBookings.filter(b => b.user_id === user.id && b.status === 'confirmed');
+      setBookings(userBookings);
 
-    const allConcerts = getMockConcerts();
-    setConcerts(allConcerts);
+      const allConcerts = getMockConcerts();
+      setConcerts(allConcerts);
 
-    const allTickets = getMockTickets();
-    const bookingIds = userBookings.map(b => b.id);
-    const userTickets = allTickets.filter(t => bookingIds.includes(t.booking_id));
-    setTickets(userTickets);
+      const allTickets = getMockTickets();
+      const bookingIds = userBookings.map(b => b.id);
+      const userTickets = allTickets.filter(t => bookingIds.includes(t.booking_id));
+      setTickets(userTickets);
+    });
   }, [user]);
 
   const handleProfileSave = (e: React.FormEvent) => {

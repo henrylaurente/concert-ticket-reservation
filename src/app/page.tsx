@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { getConcerts } from '../lib/db-adapter';
 import { Concert } from '../types';
 import ConcertCard from '../components/concerts/concert-card';
-import { Ticket, ArrowRight, Zap, Shield, Sparkles, Layout } from 'lucide-react';
+import { ArrowRight, Zap, Shield, Sparkles, Layout } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function LandingPage() {

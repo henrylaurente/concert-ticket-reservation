@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../../context/auth-context';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { Ticket, Mail, User, Shield } from 'lucide-react';
+import { Ticket, Mail, User } from 'lucide-react';
 import GlassCard from '../../../components/common/glass-card';
 
 export default function RegisterPage() {

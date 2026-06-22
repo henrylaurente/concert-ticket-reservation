@@ -8,7 +8,6 @@ import { Concert } from '../../../types';
 import { formatCurrency, formatDate } from '../../../lib/utils';
 import { Ticket, CreditCard, Shield, Clock, AlertTriangle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
 import GlassCard from '../../../components/common/glass-card';
 
 export default function CheckoutPage() {
@@ -30,7 +29,7 @@ export default function CheckoutPage() {
   // Lock seats and fetch concert details
   useEffect(() => {
     if (items.length === 0 || !concertId) {
-      setLoading(false);
+      Promise.resolve().then(() => setLoading(false));
       return;
     }
 

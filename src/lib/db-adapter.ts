@@ -1,6 +1,6 @@
 import { supabase } from './supabase-client';
 import * as mockDb from './mock-data';
-import { Concert, Artist, Venue, SeatStatusInfo, Booking, AdminStats } from '../types';
+import { Concert, Artist, Venue, SeatStatusInfo, Booking, AdminStats, Ticket, Seat } from '../types';
 
 // Check if live mode is enabled (both environment variables exist and client is initialized)
 export const isLiveMode = !!supabase;
@@ -89,15 +89,15 @@ export async function getSeatStatuses(concertId: string): Promise<SeatStatusInfo
 
     bookings.forEach(b => {
       if (b.status === 'confirmed') {
-        b.tickets.forEach((t: any) => confirmedSeatIds.add(t.seat_id));
+        b.tickets?.forEach((t: Ticket) => confirmedSeatIds.add(t.seat_id));
       } else if (b.status === 'pending' && new Date(b.expires_at).getTime() > currentTime) {
-        b.tickets.forEach((t: any) => {
+        b.tickets?.forEach((t: Ticket) => {
           lockedSeatIds[t.seat_id] = b.user_id;
         });
       }
     });
 
-    return seats.map((s: any) => {
+    return seats.map((s: Seat) => {
       let status: 'available' | 'locked' | 'booked' = 'available';
       let lockedBy: string | undefined;
 

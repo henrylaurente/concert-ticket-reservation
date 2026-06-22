@@ -35,9 +35,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     const savedItems = sessionStorage.getItem('cart_items');
     const savedBooking = sessionStorage.getItem('cart_booking_id');
 
-    if (savedConcert) setConcertId(savedConcert);
-    if (savedItems) setItems(JSON.parse(savedItems));
-    if (savedBooking) setBookingIdState(savedBooking);
+    Promise.resolve().then(() => {
+      if (savedConcert) setConcertId(savedConcert);
+      if (savedItems) setItems(JSON.parse(savedItems));
+      if (savedBooking) setBookingIdState(savedBooking);
+    });
   }, []);
 
   const addToCart = (targetConcertId: string, item: CartItem) => {

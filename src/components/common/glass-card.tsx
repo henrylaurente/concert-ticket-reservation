@@ -33,6 +33,8 @@ export default function GlassCard({
         boxShadow: '0 12px 30px -10px rgba(99, 102, 241, 0.12)' 
       }
     })
+  } : {};
+
   return (
     <Component
       onClick={onClick}

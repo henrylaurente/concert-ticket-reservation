@@ -27,7 +27,7 @@ export default function AdminDashboard() {
   const [date, setDate] = useState('');
   const [artistId, setArtistId] = useState('');
   const [venueId, setVenueId] = useState('');
-  const [category, setCategory] = useState('Rock');
+  const [category, setCategory] = useState('Synthwave');
   const [vipPrice, setVipPrice] = useState(150);
   const [premiumPrice, setPremiumPrice] = useState(90);
   const [standardPrice, setStandardPrice] = useState(40);
@@ -37,7 +37,7 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     if (user?.role !== 'admin') {
-      setLoading(false);
+      Promise.resolve().then(() => setLoading(false));
       return;
     }
 
@@ -100,6 +100,12 @@ export default function AdminDashboard() {
       setDescription('');
       setDate('');
       setEditorConcertId(null);
+      if (artists.length > 0) setArtistId(artists[0].id);
+      if (venues.length > 0) setVenueId(venues[0].id);
+      setCategory('Synthwave');
+      setVipPrice(150);
+      setPremiumPrice(90);
+      setStandardPrice(40);
       setSubmitSuccess(true);
       
       // Reload stats/activity
@@ -461,6 +467,12 @@ export default function AdminDashboard() {
                         setTitle('');
                         setDescription('');
                         setDate('');
+                        if (artists.length > 0) setArtistId(artists[0].id);
+                        if (venues.length > 0) setVenueId(venues[0].id);
+                        setCategory('Synthwave');
+                        setVipPrice(150);
+                        setPremiumPrice(90);
+                        setStandardPrice(40);
                       }}
                       className="h-9 px-4 rounded-lg bg-zinc-900 border border-zinc-800 hover:bg-zinc-800 text-zinc-300 text-xs font-semibold cursor-pointer transition-all"
                     >
@@ -511,6 +523,8 @@ export default function AdminDashboard() {
                             const dateObj = new Date(c.date);
                             dateObj.setMinutes(dateObj.getMinutes() - dateObj.getTimezoneOffset());
                             setDate(dateObj.toISOString().slice(0, 16));
+                            setArtistId(c.artist_id);
+                            setVenueId(c.venue_id);
                             setCategory(c.category);
                             setVipPrice(c.price_tiers.vip);
                             setPremiumPrice(c.price_tiers.premium);

@@ -5,7 +5,7 @@ import { getConcertById } from '../../../lib/db-adapter';
 import { Concert } from '../../../types';
 import SeatMap from '../../../components/concerts/seat-map';
 import CountdownTimer from '../../../components/common/countdown-timer';
-import { Calendar, MapPin, Music, ChevronLeft, ShieldCheck, Ticket } from 'lucide-react';
+import { Calendar, MapPin, ChevronLeft, ShieldCheck, Ticket } from 'lucide-react';
 import Link from 'next/link';
 import { formatCurrency, formatDate } from '../../../lib/utils';
 import GlassCard from '../../../components/common/glass-card';

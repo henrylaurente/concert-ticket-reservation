@@ -3,12 +3,11 @@
 import React, { useState, useEffect, use } from 'react';
 import { getMockBookings, getMockConcertById, getMockTickets, getSeatsForVenue } from '../../../../lib/mock-data';
 import { Booking, Concert, Ticket as TicketType, Seat } from '../../../../types';
-import { formatCurrency, formatDate } from '../../../../lib/utils';
-import { CheckCircle2, Ticket, Printer, Download, MapPin, Calendar, ArrowRight } from 'lucide-react';
+import { formatDate } from '../../../../lib/utils';
+import { CheckCircle2, Printer, MapPin, Calendar, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { QRCodeSVG } from 'qrcode.react';
 import confetti from 'canvas-confetti';
-import GlassCard from '../../../../components/common/glass-card';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -32,23 +31,25 @@ export default function ConfirmationPage({ params }: PageProps) {
     });
 
     // 2. Load Booking Details
-    const bookings = getMockBookings();
-    const activeBooking = bookings.find(b => b.id === id);
+    Promise.resolve().then(() => {
+      const bookings = getMockBookings();
+      const activeBooking = bookings.find(b => b.id === id);
 
-    if (activeBooking) {
-      setBooking(activeBooking);
-      const cData = getMockConcertById(activeBooking.concert_id);
-      if (cData) {
-        setConcert(cData);
-        setSeats(getSeatsForVenue(cData.venue_id));
+      if (activeBooking) {
+        setBooking(activeBooking);
+        const cData = getMockConcertById(activeBooking.concert_id);
+        if (cData) {
+          setConcert(cData);
+          setSeats(getSeatsForVenue(cData.venue_id));
+        }
+
+        // Filter tickets for this booking
+        const allTickets = getMockTickets();
+        const bookingTickets = allTickets.filter(t => t.booking_id === id);
+        setTickets(bookingTickets);
       }
-
-      // Filter tickets for this booking
-      const allTickets = getMockTickets();
-      const bookingTickets = allTickets.filter(t => t.booking_id === id);
-      setTickets(bookingTickets);
-    }
-    setLoading(false);
+      setLoading(false);
+    });
   }, [id]);
 
   const handlePrint = () => {
@@ -111,7 +112,7 @@ export default function ConfirmationPage({ params }: PageProps) {
 
         {/* Printable Tickets Container */}
         <div className="space-y-6 print:space-y-10">
-          {tickets.map((ticket, index) => {
+          {tickets.map((ticket) => {
             const seat = seats.find(s => s.id === ticket.seat_id);
             return (
               <div 

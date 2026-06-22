@@ -1,4 +1,4 @@
-import { Artist, Venue, Concert, Seat, Booking, Ticket, Payment, SeatStatusInfo, AdminStats, ActivityLog } from '../types';
+import { Artist, Venue, Concert, Seat, Booking, Ticket, SeatStatusInfo, AdminStats, ActivityLog } from '../types';
 
 // Hardcoded Seed Data
 export const MOCK_ARTISTS: Artist[] = [
@@ -469,7 +469,7 @@ export function lockMockSeats(userId: string, concertId: string, seatIds: string
 }
 
 // Confirm booking and complete payment
-export function confirmMockBooking(bookingId: string, paymentMethod: string): Booking {
+export function confirmMockBooking(bookingId: string, _paymentMethod: string): Booking {
   const bookings = getMockBookings();
   const bookingIndex = bookings.findIndex(b => b.id === bookingId);
   if (bookingIndex === -1) throw new Error('Booking not found');
@@ -479,7 +479,7 @@ export function confirmMockBooking(bookingId: string, paymentMethod: string): Bo
 
   // Log activity
   const concert = getMockConcertById(bookings[bookingIndex].concert_id);
-  logActivity('Guest User', 'guest@example.com', 'Ticket Purchased', `Completed checkout for ${concert?.title}. Amount: $${bookings[bookingIndex].total_price}`);
+  logActivity('Guest User', 'guest@example.com', 'Ticket Purchased', `Completed checkout for ${concert?.title}. Amount: $${bookings[bookingIndex].total_price}. Method: ${_paymentMethod}`);
 
   return bookings[bookingIndex];
 }

@@ -6,8 +6,9 @@ import { SeatStatusInfo } from '../../types';
 import { useCart } from '../../context/cart-context';
 import { useAuth } from '../../context/auth-context';
 import { formatCurrency } from '../../lib/utils';
-import { Info, HelpCircle, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Info, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
 interface SeatMapProps {
   concertId: string;
